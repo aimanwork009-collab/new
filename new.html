@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy New Year 2027</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif}
+body{background:#f7f1ff;color:#4a3a5a;height:100vh;overflow:hidden}
+.page{display:none;height:100vh;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;position:relative}
+.active{display:flex}
+.small{font-size:10px;letter-spacing:3px;opacity:.6}
+h1{font-weight:normal;font-size:34px;line-height:1.2}
+h2{font-weight:normal;font-size:28px;line-height:1.2}
+p{font-size:14px;line-height:1.6}
+.script{font-family:cursive;font-size:30px;color:#b98a9a}
+button,.btn{background:#e8c8d0;border:0;padding:12px 28px;border-radius:25px;letter-spacing:2px;font-size:11px;cursor:pointer;margin-top:18px;color:#5a3a4a}
+.glasses{font-size:70px}
+.circle{width:180px;height:180px;border:1px solid #e8a2b5;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:55px;color:#d98aa0;margin:18px 0}
+.bal{position:absolute;width:55px;height:70px;border-radius:50%;cursor:pointer;font-size:30px;display:flex;align-items:center;justify-content:center;transition:.3s}
+.photo{width:260px;height:360px;object-fit:cover;border-radius:130px 130px 15px 15px;filter:blur(18px);cursor:pointer;border:5px solid #fff}
+.photo.clear{filter:blur(0)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;width:300px}
+.card{background:#fff;border-radius:15px;padding:18px;min-height:110px;cursor:pointer;box-shadow:0 5px 15px #0001}
+.card b{font-family:cursive;font-size:20px;color:#b98a9a}
+.hold{width:130px;height:130px;border:1px solid #e8a2b5;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;cursor:pointer;user-select:none;margin:20px 0}
+.reason{background:#fff;border-radius:15px;padding:14px;margin:8px 0;width:300px;text-align:left;cursor:pointer}
+.gift{font-size:50px;cursor:pointer;margin:0 8px}
+.note{background:#fff;border-radius:15px;padding:22px;width:310px;text-align:left;line-height:1.7;box-shadow:0 10px 30px #0001}
+.seal{width:60px;height:60px;background:#e8c8d0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;margin:20px auto;cursor:pointer}
+</style></head>
+<body>
+
+<!-- 1 CHEERS -->
+<div class="page active" id="p1">
+<div class="small">CHEERS</div>
+<div class="glasses">🥂</div>
+<h1>Happy New Year<br><span style="font-size:45px">2027</span></h1>
+<p style="margin:12px 0">May this year be as extraordinary as you are.</p>
+<div class="script">With love, Abu Bakhsh</div>
+<div class="small" style="margin-top:10px">1 JANUARY 2027</div>
+<button onclick="show('p2')">TAP TO START</button>
+</div>
+
+<!-- 2 NEW CHAPTER -->
+<div class="page" id="p2">
+<div class="small">A NEW CHAPTER BEGINS</div>
+<h1 style="font-size:60px;margin:15px 0">2027</h1>
+<p>MADE WITH LOVE FOR YOU</p>
+<div class="script" style="font-size:42px;margin:10px 0">Amna</div>
+<button onclick="startCount()">TAP TO START</button>
+</div>
+
+<!-- 3 COUNTDOWN -->
+<div class="page" id="p3">
+<div class="small">THE FINAL MOMENTS</div>
+<div class="circle" id="num">5</div>
+<div id="countTxt">Counting down<br>Here it comes.</div>
+<div class="small" style="margin-top:15px">TAP TO START</div>
+</div>
+
+<!-- 4 BALLOONS -->
+<div class="page" id="p4" style="overflow:hidden">
+<div class="small">PLAY TIME</div>
+<h2>Pop the balloons</h2>
+<div class="bal" style="background:#ffc0e8;left:15%;top:28%" onclick="pop(this,'Health')">🎈</div>
+<div class="bal" style="background:#ffe89a;left:60%;top:25%" onclick="pop(this,'Love')">🎈</div>
+<div class="bal" style="background:#c9b8ff;left:50%;top:45%" onclick="pop(this,'Luck')">🎈</div>
+<div class="bal" style="background:#a8e6e6;left:15%;top:50%" onclick="pop(this,'Peace')">🎈</div>
+<div class="bal" style="background:#ffc9c9;left:35%;top:38%" onclick="pop(this,'Joy')">🎈</div>
+<div class="script" id="wish" style="position:absolute;bottom:100px;left:0;right:0"></div>
+<button id="bBtn" style="display:none;position:absolute;bottom:50px" onclick="show('p5')">CONTINUE</button>
+</div>
+
+<!-- 5 MOMENTS -->
+<div class="page" id="p5">
+<div class="small">MOMENTS OF 2026</div>
+<img src="data:image/jpeg;base64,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" class="photo" id="myPic" onclick="revealPic()">
+<div class="script" style="margin-top:12px">my favourite sight</div>
+<p id="tapTxt">TAP THE PHOTO TO REVEAL</p>
+<button id="mBtn" style="display:none" onclick="show('p6')">CONTINUE</button>
+</div>
+
+<!-- 6 PICK A CARD -->
+<div class="page" id="p6">
+<div class="small">YOUR YEAR AHEAD</div>
+<h2>Pick a card</h2>
+<div class="grid">
+<div class="card" onclick="flip(this,'Adventure','A trip you will talk about for years.')"><span>TAP</span></div>
+<div class="card" onclick="flip(this,'Calm','Quiet mornings and a lighter mind.')"><span>TAP</span></div>
+<div class="card" onclick="flip(this,'Growth','Proud of who you are becoming.')"><span>TAP</span></div>
+<div class="card" onclick="flip(this,'Surprise','Something lovely you did not see coming.')"><span>TAP</span></div>
+</div>
+<p style="margin-top:10px;opacity:.6">Tap each card to turn it over</p>
+<button id="cBtn" style="display:none" onclick="show('p7')">CONTINUE</button>
+</div>
+
+<!-- 7 MAKE A WISH -->
+<div class="page" id="p7">
+<div class="small">MAKE A WISH</div>
+<h2>Close your eyes</h2>
+<div class="hold" id="holdBtn">✨</div>
+<p id="holdTxt">Press and hold the light, and make a wish.</p>
+<button id="wBtn" style="display:none" onclick="show('p8')">CONTINUE</button>
+</div>
+
+<!-- 8 REASONS -->
+<div class="page" id="p8">
+<div class="small">LITTLE REASONS</div>
+<h2>Why you make me smile</h2>
+<div class="reason" onclick="this.innerHTML='💖 Your laugh makes any day better.'">💖 TAP TO READ</div>
+<div class="reason" onclick="this.innerHTML='💖 You always show up for people.'">💖 TAP TO READ</div>
+<div class="reason" onclick="this.innerHTML='💖 You turn ordinary moments into memories.'">💖 TAP TO READ</div>
+<button onclick="show('p9')">CONTINUE</button>
+</div>
+
+<!-- 9 GIFTS -->
+<div class="page" id="p9">
+<div class="small">LITTLE SURPRISES</div>
+<h2>Open your gifts</h2>
+<div style="display:flex;margin:20px 0">
+<div class="gift" onclick="this.outerHTML='<p>May every morning feel lighter than the last.</p>'">🎁</div>
+<div class="gift" onclick="this.outerHTML='<p>More laughter than you can count.</p>'">🎁</div>
+<div class="gift" onclick="this.outerHTML='<p>Dreams that finally say yes.</p>'">🎁</div>
+</div>
+<p>Tap a gift to open it</p>
+<button onclick="show('p10')">CONTINUE</button>
+</div>
+
+<!-- 10 NOTE -->
+<div class="page" id="p10">
+<div class="small">A NOTE FOR YOU</div>
+<div class="note" id="noteBox">
+<div class="seal" onclick="openNote()">💖</div>
+<p style="text-align:center">Tap the seal to open</p>
+</div>
+<button id="nBtn" style="display:none" onclick="show('p11')">CONTINUE</button>
+</div>
+
+<!-- 11 CHEERS + FINAL -->
+<div class="page" id="p11">
+<div class="small">RAISE YOUR GLASS</div>
+<div class="glasses" id="cheers" style="cursor:pointer" onclick="cheers()">🥂</div>
+<p>TAP TO SAY CHEERS</p>
+<div id="final" style="display:none;margin-top:15px">
+<div class="small">CHEERS</div>
+<div class="glasses">🥂</div>
+<h1>Happy New Year<br>2027</h1>
+<div class="script">With love, Abu Bakhsh</div>
+<div class="small">1 JANUARY 2027</div>
+<button onclick="location.reload()">REPLAY</button>
+</div>
+</div>
+
+<script>
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
+let counts=[5,4,3,2];
+let ci=0;
+function startCount(){
+ show('p3');
+ let iv=setInterval(()=>{
+  if(ci<counts.length){document.getElementById('num').innerHTML=counts[ci];ci++}
+  else{clearInterval(iv);document.getElementById('num').innerHTML='2027';document.getElementById('countTxt').innerHTML='Happy New Year';setTimeout(()=>show('p4'),1200)}
+ },800);
+}
+let popped=0;
+function pop(el,txt){el.style.transform='scale(0)';el.style.opacity=0;document.getElementById('wish').innerHTML=txt;popped++;if(popped>=5)document.getElementById('bBtn').style.display='block'}
+function revealPic(){document.getElementById('myPic').classList.add('clear');document.getElementById('tapTxt').style.display='none';document.getElementById('mBtn').style.display='block'}
+let flipped=0;
+function flip(el,t,d){el.innerHTML='<b>'+t+'</b><br><small>'+d+'</small>';flipped++;if(flipped>=4)document.getElementById('cBtn').style.display='block'}
+let ht;
+let hb=document.getElementById('holdBtn');
+hb.onmousedown=hb.ontouchstart=()=>{document.getElementById('holdTxt').innerHTML='Keep holding...';ht=setTimeout(()=>{document.getElementById('holdTxt').innerHTML='Your wish is on its way.';document.getElementById('wBtn').style.display='block'},2000)};
+hb.onmouseup=hb.ontouchend=()=>clearTimeout(ht);
+function openNote(){document.getElementById('noteBox').innerHTML='<p><b>Dear Amna,</b><br><br>Another year, another page. Thank you for every laugh, every late-night talk, and every ordinary day that quietly became a favourite.<br><br>May 2027 hand you everything you have been hoping for, and a little more.<br><br><span class=script>Always, Abu Bakhsh</span></p>';document.getElementById('nBtn').style.display='block'}
+function cheers(){document.getElementById('final').style.display='block';document.getElementById('cheers').innerHTML='✨🥂✨'}
+</script>
+</body></html>
